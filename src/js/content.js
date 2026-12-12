@@ -483,7 +483,7 @@ const CONTENT = {
             task: "Из-за лимитов бесплатной редакции Nexus понадобилось перенести хранилище, от которого зависели сборки, релизы и установка продукта.",
             did: "Объединили за одним HTTPS-адресом Reposilite для Maven, Distribution для Docker/OCI, Nginx и createrepo_c для RPM, raw-каталоги для файлов и архивов. Новые форматы можно быстро подключать отдельными компонентами.",
             result: "При закрытом доступе к Nexus проверили сборку Maven с пустым кэшем, чистую установку JD из RPM и прохождение автотестов.",
-            lesson: "При выборе нового сервиса считаю и работу, которую он добавит в эксплуатации. Для контейнеров нам хватило обычного реестра и простого каталога образов.",
+            lesson: "Прогретый кэш может скрыть пропущенную зависимость. Автономность нового хранилища проверяю сборкой с пустым кэшем и доступом только к нему.",
           },
           {
             num: "04",
@@ -1044,7 +1044,7 @@ const CONTENT = {
             task: "The limits of the free Nexus edition made it necessary to move the artifact repository that our builds, releases, and product installs relied on.",
             did: "We put Maven on Reposilite, Docker/OCI on Distribution, RPM on Nginx with createrepo_c, and files and archives in raw repositories, all behind a single HTTPS endpoint. New formats can be added quickly as separate components.",
             result: "With access to Nexus blocked, we verified a Maven build from an empty cache, a fresh JD install from RPM packages, and a passing run of the automated tests.",
-            lesson: "When I choose a service, I factor in the work it will take to run it. For containers, all we needed was a standard registry and a simple image catalog.",
+            lesson: "A warm cache can hide a missing dependency. I verify that the new repository is self-sufficient by running a build with an empty cache and access to that repository alone.",
           },
           {
             num: "04",
