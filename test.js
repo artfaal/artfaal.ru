@@ -54,6 +54,12 @@ assert('hero.tagline', !!c.hero.tagline);
 });
 assert('hero.cta_primary.href', !!c.hero.cta_primary.href);
 
+// Footer
+['ru', 'en'].forEach(tag => {
+  const reveal = CONTENT[tag].footer.builtReveal;
+  assert(tag + ' footer.builtReveal', typeof reveal === 'string' && reveal.trim().length > 0);
+});
+
 // Contacts
 assert('contacts.links >= 3', c.contacts.links.length >= 3);
 c.contacts.links.forEach(l => {

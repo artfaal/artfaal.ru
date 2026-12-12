@@ -247,9 +247,7 @@ function renderFooter(el, data, contacts, meta) {
 
   // Пасхалка
   const builtEl = el.querySelector('.foot-built');
-  const secret = lang === 'en'
-    ? 'assembled by Claude under careful supervision \u{1F916}'
-    : 'собрано Claude под чутким руководством \u{1F916}';
+  const secret = Array.from(data.builtReveal);
   const glyphs = '\u2588\u2593\u2592\u2591@#$%&*!?';
 
   builtEl.style.cursor = 'pointer';
@@ -257,7 +255,7 @@ function renderFooter(el, data, contacts, meta) {
     builtEl.style.cursor = 'default';
     let pos = 0;
     const iv = setInterval(function() {
-      if (pos > secret.length) { clearInterval(iv); builtEl.textContent = secret; return; }
+      if (pos > secret.length) { clearInterval(iv); builtEl.textContent = data.builtReveal; return; }
       let out = '';
       for (let i = 0; i < secret.length; i++) {
         if (secret[i] === ' ') out += ' ';

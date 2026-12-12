@@ -82,6 +82,7 @@ const CONTENT = {
     // ── Футер ──
     footer: {
       built: "собрано вручную",
+      builtReveal: "🤖 собрано и поддерживается вместе с агентами под чутким руководством",
       sig: "// end of file",
     },
 
@@ -644,6 +645,7 @@ const CONTENT = {
     // ── Footer ──
     footer: {
       built: "hand-assembled",
+      builtReveal: "🤖 built and maintained with agents under a watchful human eye",
       sig: "// end of file",
     },
 
