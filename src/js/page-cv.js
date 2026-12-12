@@ -120,21 +120,23 @@ function sectionCases(d, n) {
     +   `<span class="case-chevron">${icon('arrow', 14)}</span>`
     + `</button>`
     + `<div class="case-body">`
-    +   `<div class="case-block">`
-    +     `<div class="case-label">${_lang === 'en' ? 'Challenge' : 'Задача'}</div>`
-    +     `<p class="case-text">${c.task}</p>`
-    +   `</div>`
-    +   `<div class="case-block">`
-    +     `<div class="case-label">${_lang === 'en' ? 'Solution' : 'Что сделал'}</div>`
-    +     `<p class="case-text">${c.did}</p>`
-    +   `</div>`
-    +   `<div class="case-block">`
-    +     `<div class="case-label">${_lang === 'en' ? 'Result' : 'Результат'}</div>`
-    +     `<p class="case-text">${c.result}</p>`
-    +   `</div>`
-    +   `<div class="case-block">`
-    +     `<div class="case-label">${_lang === 'en' ? 'Lesson' : 'Урок'}</div>`
-    +     `<p class="case-text">${c.lesson}</p>`
+    +   `<div class="case-body-inner">`
+    +     `<div class="case-block">`
+    +       `<div class="case-label">${_lang === 'en' ? 'Challenge' : 'Задача'}</div>`
+    +       `<p class="case-text">${c.task}</p>`
+    +     `</div>`
+    +     `<div class="case-block">`
+    +       `<div class="case-label">${_lang === 'en' ? 'Solution' : 'Что сделал'}</div>`
+    +       `<p class="case-text">${c.did}</p>`
+    +     `</div>`
+    +     `<div class="case-block">`
+    +       `<div class="case-label">${_lang === 'en' ? 'Result' : 'Результат'}</div>`
+    +       `<p class="case-text">${c.result}</p>`
+    +     `</div>`
+    +     `<div class="case-block">`
+    +       `<div class="case-label">${_lang === 'en' ? 'Lesson' : 'Урок'}</div>`
+    +       `<p class="case-text">${c.lesson}</p>`
+    +     `</div>`
     +   `</div>`
     + `</div>`
     + `</article>`

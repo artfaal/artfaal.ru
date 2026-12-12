@@ -658,14 +658,19 @@
 }
 .case-item.is-open .case-chevron { transform: rotate(-90deg); }
 .case-body {
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
   overflow: hidden;
-  transition: max-height 0.35s ease, padding 0.35s ease;
+  transition: grid-template-rows 0.35s ease, padding 0.35s ease;
   padding: 0 24px;
 }
 .case-item.is-open .case-body {
-  max-height: 600px;
+  grid-template-rows: 1fr;
   padding: 0 24px 24px;
+}
+.case-body-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 .case-block { margin-bottom: 12px; }
 .case-block:last-child { margin-bottom: 0; }

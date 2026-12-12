@@ -28,7 +28,7 @@ const CONTENT = {
       // Для JSON-LD (личная страница)
       knowsAbout: ["DevOps", "CI/CD", "Infrastructure", "Monitoring", "LLM tooling", "MCP", "AI agents"],
       // Дата последнего обновления контента (тест напомнит обновить через 3 мес)
-      last_updated: "2026-10-14",
+      last_updated: "2026-12-12",
     },
 
     // ── Навигация ──
@@ -354,6 +354,7 @@ const CONTENT = {
                 title: "Инфраструктура и автоматизация",
                 items: [
                   "Разработал JD-Gateway (Python) — единую точку правды для 160+ ВМ в vSphere: lifecycle management, TTL, REST API, dynamic inventory для Ansible и Prometheus, Web UI",
+                  "Спроектировал внутреннее хранилище артефактов и перевёл на него сборку, публикацию релизов и установку продукта",
                   "Создал автоматический установщик продукта с поддержкой CentOS, RedOS и Astra Linux",
                   "Автоматизировал подготовку ВМ через Packer (4 ОС) и Ansible (10+ ролей)",
                   "Построил систему резервного копирования PostgreSQL, Jenkins, OpenSearch и Kafka в MinIO S3: контроль целостности загрузки, проверка контрольных сумм файловых архивов, мониторинг давности бэкапов и незавершённых попыток копирования",
@@ -364,6 +365,7 @@ const CONTENT = {
                 title: "CI/CD",
                 items: [
                   "Спроектировал и поддерживаю комплексные Jenkins-пайплайны для сборки и деплоя",
+                  "Внедрил собственную очередь слияний для GitLab, чтобы Jenkins проверял изменения параллельно с ревью",
                   "Реализовал параллельные сборки, динамическое создание воркеров в vSphere",
                   "Встроил автотесты и SCA-проверку зависимостей в PR pipeline",
                   "Автоматизировал проверки обновления и отката между версиями продукта на временных стендах: создание ВМ, установка, переход между версиями, автотесты и удаление стенда",
@@ -469,6 +471,22 @@ const CONTENT = {
           },
           {
             num: "02",
+            title: "Merge Train — своя очередь слияний для GitLab CE",
+            task: "Ветка develop менялась, пока шло ревью. Разработчики вручную обновляли ветку и перезапускали CI. Встроенный Merge Trains доступен в платных планах GitLab.",
+            did: "Сделали свой аналог для GitLab CE. Координатор обновляет ветку и запускает один полный Jenkins CI на актуальном коммите параллельно с ревью.",
+            result: "Разработчик ставит merge request в очередь. После ревью и проверок очередь сама сливает изменения.",
+            lesson: "Автослияние проще вводить по шагам. Сначала команда обкатала очередь с ручным слиянием. Когда стало понятно, как она ведёт себя на обычных задачах, слияние доверили координатору.",
+          },
+          {
+            num: "03",
+            title: "JD Artifacts — своё хранилище вместо Nexus",
+            task: "Из-за лимитов бесплатной редакции Nexus понадобилось перенести хранилище, от которого зависели сборки, релизы и установка продукта.",
+            did: "Объединили за одним HTTPS-адресом Reposilite для Maven, Distribution для Docker/OCI, Nginx и createrepo_c для RPM, raw-каталоги для файлов и архивов. Новые форматы можно быстро подключать отдельными компонентами.",
+            result: "При закрытом доступе к Nexus проверили сборку Maven с пустым кэшем, чистую установку JD из RPM и прохождение автотестов.",
+            lesson: "При выборе нового сервиса считаю и работу, которую он добавит в эксплуатации. Для контейнеров нам хватило обычного реестра и простого каталога образов.",
+          },
+          {
+            num: "04",
             title: "Мониторинг с нуля для антифрод-платформы",
             task: "Продукт без мониторинга. Проблемы обнаруживались, когда падал стенд или кто-то жаловался.",
             did: "Построил полный стек: Prometheus, Grafana, Thanos для долгосрочного хранения. Алертинг с гибкой системой уведомлений. OpenSearch + Logstash для логов.",
@@ -476,7 +494,7 @@ const CONTENT = {
             lesson: "Мониторинг — это не «поставить Prometheus». Это дашборд, который конкретный человек открывает каждое утро. Если не отвечает на «всё ли ок?» за 5 секунд — бесполезен.",
           },
           {
-            num: "03",
+            num: "05",
             title: "Диагностический агент на локальной модели",
             task: "Данные банковского контура в облако отправлять нельзя. Вопрос простой: потянет ли локальная модель роль дежурного — сама сходить в логи, метрики и runbook'и, собрать факты и поставить диагноз.",
             did: "Собрал PoC с инструментами для логов, метрик и runbook'ов, реестром найденных фактов и валидацией ответа. Сравнил локальные модели с облачной на воспроизводимых сценариях, затем проверил поведение на живом стенде.",
@@ -484,7 +502,7 @@ const CONTENT = {
             lesson: "Уверенный ответ модели не заменяет проверку фактов.",
           },
           {
-            num: "04",
+            num: "06",
             title: "Инфраструктура, которую можно спросить",
             task: "Команда ходит к девопсу с одними и теми же вопросами: как работает этот пайплайн, как считается версия, где это посмотреть. Ответы есть — но в Confluence, в Jenkinsfile'ах и в моей голове. Классика жанра: «спроси Макса».",
             did: "Собрал документацию JD в одном месте и поднял над ней MCP-сервер с векторным поиском. Спрашивают и люди, и LLM-агенты: на конкретный вопрос — конкретный ответ и шаги, без раскопок по десяти страницам.",
@@ -492,7 +510,7 @@ const CONTENT = {
             lesson: "Дело оказалось не в модели. Скучная дока под конкретный вопрос обыгрывает модель поумнее, но без контекста — каждый раз.",
           },
           {
-            num: "05",
+            num: "07",
             title: "Обновление MongoDB на проде (ЕГРН)",
             task: "Обновить MongoDB на проде крупнейшего гос. IT-проекта. Даунтайм критичен, данные терять нельзя.",
             did: "Ansible-плейбуки для обновления. Продлайк-стенд для полного прогона. Отладка до полной воспроизводимости.",
@@ -577,7 +595,7 @@ const CONTENT = {
       start_it: "2013-03-01",
       start_devops: "2019-12-01",
       knowsAbout: ["DevOps", "CI/CD", "Infrastructure", "Monitoring", "LLM tooling", "MCP", "AI agents"],
-      last_updated: "2026-10-14",
+      last_updated: "2026-12-12",
     },
 
     // ── Navigation ──
@@ -897,6 +915,7 @@ const CONTENT = {
                 title: "Infrastructure & automation",
                 items: [
                   "Developed JD-Gateway (Python) — a single source of truth for 160+ VMs in vSphere: lifecycle management, TTL, REST API, dynamic inventory for Ansible and Prometheus, Web UI",
+                  "Designed an internal artifact repository and migrated builds, release publishing, and product installs to it",
                   "Created an automated product installer supporting CentOS, RedOS, and Astra Linux",
                   "Automated VM provisioning via Packer (4 OSes) and Ansible (10+ roles)",
                   "Built a backup system for PostgreSQL, Jenkins, OpenSearch, and Kafka on MinIO S3, with upload integrity checks, file archive checksum verification, and monitoring for stale backups and incomplete backup attempts",
@@ -907,6 +926,7 @@ const CONTENT = {
                 title: "CI/CD",
                 items: [
                   "Designed and maintain complex Jenkins pipelines for build and deploy",
+                  "Introduced a custom merge queue for GitLab so Jenkins could run checks alongside code review",
                   "Implemented parallel builds and dynamic worker creation in vSphere",
                   "Added auto-tests and SCA dependency scanning to the PR pipeline",
                   "Automated product upgrade and rollback checks on temporary environments: VM creation, installation, version transitions, automated tests, and environment teardown",
@@ -1012,6 +1032,22 @@ const CONTENT = {
           },
           {
             num: "02",
+            title: "Merge Train — a custom merge queue for GitLab CE",
+            task: "The develop branch kept moving during code review, so developers had to update their branches and rerun CI by hand. GitLab's built-in Merge Trains are available on paid plans.",
+            did: "We built our own version for GitLab CE. It updates the source branch and runs a single full Jenkins pipeline on the latest commit while review is underway.",
+            result: "Developers add merge requests to the queue, which merges them automatically once code review and checks are complete.",
+            lesson: "It's easier to roll out automatic merging in stages. The team first used the queue while merging manually. Once we saw how it behaved in day-to-day work, we let the coordinator take over.",
+          },
+          {
+            num: "03",
+            title: "JD Artifacts — an in-house replacement for Nexus",
+            task: "The limits of the free Nexus edition made it necessary to move the artifact repository that our builds, releases, and product installs relied on.",
+            did: "We put Maven on Reposilite, Docker/OCI on Distribution, RPM on Nginx with createrepo_c, and files and archives in raw repositories, all behind a single HTTPS endpoint. New formats can be added quickly as separate components.",
+            result: "With access to Nexus blocked, we verified a Maven build from an empty cache, a fresh JD install from RPM packages, and a passing run of the automated tests.",
+            lesson: "When I choose a service, I factor in the work it will take to run it. For containers, all we needed was a standard registry and a simple image catalog.",
+          },
+          {
+            num: "04",
             title: "Monitoring from scratch for an anti-fraud platform",
             task: "A product with zero monitoring. Issues were discovered when someone complained or an environment went down.",
             did: "Built the full stack: Prometheus, Grafana, Thanos for long-term storage. Alerting with a flexible notification system. OpenSearch + Logstash for logs.",
@@ -1019,7 +1055,7 @@ const CONTENT = {
             lesson: "Monitoring isn't \"install Prometheus\". It's a dashboard that a specific person opens every morning. If it can't answer \"is everything OK?\" in 5 seconds — it's useless.",
           },
           {
-            num: "03",
+            num: "05",
             title: "Diagnostic agent on a local model",
             task: "Data from the bank's closed network can't go to the cloud. Simple question: can a local model handle the on-call role — go into the logs, metrics, and runbooks on its own, gather the facts, and reach a diagnosis.",
             did: "Built a PoC with tools for logs, metrics, and runbooks, a registry of gathered facts, and answer validation. Compared local models with a cloud model on reproducible scenarios, then tested their behavior in a live environment.",
@@ -1027,7 +1063,7 @@ const CONTENT = {
             lesson: "A confident model response is no substitute for checking the facts.",
           },
           {
-            num: "04",
+            num: "06",
             title: "Infrastructure you can just ask",
             task: "The team keeps coming to the DevOps engineer with the same questions: how does this pipeline work, how is the version computed, where do I look. The answers exist — but they're buried in Confluence, in Jenkinsfiles, and in my head. The classic \"ask Maks\".",
             did: "Pulled the JD documentation into one place and put an MCP server with vector search on top of it. Both people and LLM agents query it: a specific question gets a specific answer with steps — no digging through ten pages.",
@@ -1035,7 +1071,7 @@ const CONTENT = {
             lesson: "It turned out not to be about the model. Boring docs aimed at a specific question beat a smarter model with no context — every single time.",
           },
           {
-            num: "05",
+            num: "07",
             title: "Production MongoDB upgrade (EGRN)",
             task: "Upgrade MongoDB in production on one of the largest government IT projects. Downtime is critical, data loss is unacceptable.",
             did: "Ansible playbooks for the upgrade. A production-like environment for full dry runs. Debugging until fully reproducible.",
