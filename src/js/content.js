@@ -290,7 +290,7 @@ const CONTENT = {
               {
                 name: "rest timer",
                 metric: "watchOS · для зала",
-                d: "Таймер отдыха между подходами прямо на часах: крутанул колёсико — пошёл отсчёт, телефон доставать не надо. Когда закрыл все подходы, часы кидают конфетти. Мелочь, а приятно =)",
+                d: "Таймер отдыха между подходами прямо на часах: крутанул колёсико — пошёл отсчёт, телефон доставать не надо. Когда закрыл все подходы, часы кидают конфетти. Мелочь, а приятно =) Удалось выложить его в <a href=\"https://apps.apple.com/ru/app/id6833644871\">App Store</a>, приложив немало усилий.",
                 stack: ["Swift", "SwiftUI", "watchOS"],
               },
             ],
@@ -852,7 +852,7 @@ const CONTENT = {
               {
                 name: "rest timer",
                 metric: "watchOS · for the gym",
-                d: "A rest timer between sets, right on the watch: spin the crown and the countdown starts, no need to dig out the phone. When the last set is done, the watch throws confetti. A small thing, but it makes my day =)",
+                d: "A rest timer between sets, right on the watch: spin the crown and the countdown starts, no need to dig out the phone. When the last set is done, the watch throws confetti. A small thing, but it makes my day =) Finally got it on the <a href=\"https://apps.apple.com/us/app/id6833644871\">App Store</a>.",
                 stack: ["Swift", "SwiftUI", "watchOS"],
               },
             ],
